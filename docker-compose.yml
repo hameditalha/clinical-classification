@@ -1,0 +1,11 @@
+services:
+  app:
+    build: .
+    image: clinical-classification:latest
+    working_dir: /app
+    volumes:
+      - .:/app
+    environment:
+      - HF_HOME=/app/.cache/huggingface
+      - OMP_NUM_THREADS=8
+      - OPENROUTER_API_KEY
